@@ -63,7 +63,7 @@ nav.scrolled .burger span{background:var(--ink)}
 /* ---------- Hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;color:#fff;padding:150px 0 90px;background:linear-gradient(160deg,#0d2a24,#16382f 55%,#274b3a);overflow:hidden}
 .hero-bg{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;will-change:transform}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,22,.55),rgba(10,26,22,.25) 40%,rgba(10,26,22,.78))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,22,.82) 0%,rgba(10,26,22,.45) 55%,rgba(10,26,22,.15) 100%),linear-gradient(180deg,rgba(10,26,22,.35),rgba(10,26,22,.1) 40%,rgba(10,26,22,.65))}
 .hero .wrap{position:relative;z-index:2}
 .hero .eyebrow{color:var(--gold-2)}
 .hero h1{font-size:clamp(3rem,8.5vw,6.4rem);font-weight:300;max-width:11ch;margin:.25em 0 .3em}
@@ -282,9 +282,9 @@ footer.site a:hover{color:var(--gold-2)}
       <a class="btn btn-ghost" href="#destinations">Discover destinations ↓</a>
     </div>
     <div class="hero-stats">
-      <div><b>6</b><span>Iconic destinations</span></div>
-      <div><b>4.9★</b><span>Traveller rating</span></div>
-      <div><b>12k+</b><span>Guests hosted</span></div>
+      <div><b>8</b><span>Iconic destinations</span></div>
+      <div><b>₹9,999</b><span>Packages from / person</span></div>
+      <div><b>100%</b><span>Customisable plans</span></div>
       <div><b>24×7</b><span>On-trip support</span></div>
     </div>
 
@@ -316,7 +316,7 @@ footer.site a:hover{color:var(--gold-2)}
           <option>5+ travellers</option>
         </select>
       </div>
-      <button class="btn btn-pine" type="submit">Search journeys →</button>
+      <button class="btn btn-pine" type="submit">Plan this trip →</button>
     </form>
   </div>
 </header>
@@ -516,22 +516,23 @@ footer.site a:hover{color:var(--gold-2)}
         <h3>Valley Escape</h3><p class="days">3 Nights / 4 Days · Srinagar + Gulmarg</p>
         <p class="price">₹9,999 <small>/ person onwards</small></p>
         <ul><li>1 night premium houseboat</li><li>2 nights Srinagar hotel</li><li>Gulmarg day trip with cab</li><li>Sunrise shikara ride</li><li>Daily breakfast &amp; dinner</li></ul>
-        <a class="btn btn-pine" href="https://wa.me/917889767498?text=Hello%20Wadi!%20I%27m%20interested%20in%20the%20Valley%20Escape%20package." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        <a class="btn btn-pine" href="#planner">Customise in planner</a>
       </article>
       <article class="pack featured reveal d1">
         <span class="pop">Most popular</span>
         <h3>Paradise Circuit</h3><p class="days">5 Nights / 6 Days · Srinagar · Gulmarg · Pahalgam · Sonmarg</p>
         <p class="price">₹16,999 <small>/ person onwards</small></p>
         <ul><li>1 night houseboat + 4 nights hotels</li><li>All four iconic destinations</li><li>Gondola Phase 1 assistance (₹800/person ticket extra)</li><li>Betaab &amp; Aru valley cabs</li><li>Daily breakfast &amp; dinner</li><li>Dedicated trip manager</li></ul>
-        <a class="btn btn-gold" href="https://wa.me/917889767498?text=Hello%20Wadi!%20I%27m%20interested%20in%20the%20Paradise%20Circuit%20package." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        <a class="btn btn-gold" href="#planner">Customise in planner</a>
       </article>
       <article class="pack reveal d2">
         <h3>Grand Kashmir</h3><p class="days">7 Nights / 8 Days · Complete valley, slow travel</p>
         <p class="price">₹24,999 <small>/ person onwards</small></p>
         <ul><li>Houseboat + boutique stays</li><li>Adds Doodhpathri &amp; Yusmarg</li><li>Guided old-city heritage walk</li><li>Private cab throughout</li><li>Daily breakfast &amp; dinner</li><li>Flexible, unhurried pace</li></ul>
-        <a class="btn btn-pine" href="https://wa.me/917889767498?text=Hello%20Wadi!%20I%27m%20interested%20in%20the%20Grand%20Kashmir%20package." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        <a class="btn btn-pine" href="#planner">Customise in planner</a>
       </article>
     </div>
+    <p class="lead reveal" style="margin-top:1.5rem;font-size:.95rem">Included: stays, breakfast & dinner, private cab, airport transfers, shikara ride. Extra: flights, Gondola tickets (₹800/₹1,000), pony rides, local union taxis in Pahalgam/Sonmarg, lunch. Prices per person on twin sharing; peak season (tulip weeks, Christmas–New Year, long weekends) costs more.</p>
   </div>
 </section>
 
@@ -543,7 +544,7 @@ footer.site a:hover{color:var(--gold-2)}
       <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">What is the best time to visit Kashmir?<span class="ic">+</span></button><div class="faq-a"><p>Every season has its magic: tulips and blossoms in spring (Mar–Apr), green meadows in summer (May–Aug), golden chinars in autumn (Sep–Nov), and snow from December to February. Tell us your dates and we'll plan around the season.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Is Kashmir safe for tourists?<span class="ic">+</span></button><div class="faq-a"><p>Millions of travellers visit every year and the main tourist circuit — Srinagar, Gulmarg, Pahalgam, Sonmarg — is well accustomed to guests. Our local team stays in touch throughout your trip and adjusts plans if conditions change.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">What should I pack?<span class="ic">+</span></button><div class="faq-a"><p>Layers, always. Even in summer, evenings in Gulmarg and Pahalgam are chilly. In winter, carry thermals, a heavy jacket, gloves and snow boots (or rent them locally — we'll arrange it).</p></div></div>
-      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Can you customise a package for us?<span class="ic">+</span></button><div class="faq-a"><p>Absolutely — most of our trips are custom. Honeymoon, family, friends, solo, photography or trekking focused: message us on WhatsApp and we'll design the route, stays and pace around you.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Can you customise a package for us?<span class="ic">+</span></button><div class="faq-a"><p>Absolutely — most of our trips are custom. Honeymoon, family, friends, solo, photography or trekking focused: use our Trip Planner above to build it instantly, or message us on WhatsApp and we'll design the route, stays and pace around you.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">How do payments and cancellations work?<span class="ic">+</span></button><div class="faq-a"><p>A small advance confirms your booking; the balance is payable on arrival. Cancellation terms depend on how close to travel you cancel — they're shared clearly in writing before you pay anything.</p></div></div>
     </div>
   </div>
@@ -674,11 +675,9 @@ footer.site a:hover{color:var(--gold-2)}
     if(!dest || !date){ showToast("Please pick a <b>destination</b> and a <b>travel date</b> first."); return; }
     var nice = new Date(date + "T00:00:00").toLocaleDateString("en-IN",
       {weekday:"short", day:"numeric", month:"short", year:"numeric"});
-    showToast("✦ Searching journeys to <b>" + dest + "</b> · " + nice + " · " + travellers +
-      ". <a href='https://wa.me/917889767498?text=" +
-      encodeURIComponent("Hello Wadi! I'm interested in " + dest + " on " + nice + " for " + travellers + ".") +
-      "' target='_blank' rel='noopener' style='text-decoration:underline;color:var(--gold-2)'>Continue on WhatsApp →</a>");
-    document.getElementById("packages").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    var pd=document.getElementById("pDate"); if(pd) pd.value=date;
+    document.getElementById("planner").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    showToast("✦ <b>"+dest+"</b> · "+nice+" · "+travellers+" — now customise days & places below and build your plan.");
   });
 
   /* FAQ accordion */
