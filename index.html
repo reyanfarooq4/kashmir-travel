@@ -226,6 +226,31 @@ footer.site a:hover{color:var(--gold-2)}
   .reveal{opacity:1;transform:none}
   .hero-bg{transform:none!important}
 }
+
+/* trip planner */
+.planner{background:linear-gradient(160deg,#0e2a22,#123c2e);color:#f3efe4}
+.planner .lead{color:#cfe0d4}
+.planner-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;align-items:start}
+.planner-card{background:#fdfaf3;color:var(--ink);border-radius:24px;padding:1.6rem;box-shadow:var(--shadow)}
+.planner-card h3{margin-bottom:1rem}
+.p-field{margin-bottom:1.1rem}
+.p-field label{display:block;font-weight:700;font-size:.85rem;margin-bottom:.45rem}
+.p-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.stepper{display:flex;align-items:center;gap:.7rem}
+.stepper button{width:40px;height:40px;border-radius:50%;border:2px solid var(--pine,#14532d);background:#fff;font-size:1.2rem;cursor:pointer;font-weight:800}
+.stepper b{font-size:1.25rem;min-width:2ch;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:2px solid #d8d2c2;background:#fff;border-radius:999px;padding:.5rem .95rem;cursor:pointer;font-weight:600;font-size:.9rem}
+.chip.on{background:#14532d;color:#fff;border-color:#14532d}
+.p-field select,.p-field input[type=date]{width:100%;padding:.7rem;border:2px solid #d8d2c2;border-radius:12px;font:inherit;background:#fff}
+.plan-out{background:rgba(253,250,243,.06);border:1px solid rgba(243,239,228,.25);border-radius:24px;padding:1.6rem;min-height:300px}
+.plan-day{background:rgba(253,250,243,.97);color:var(--ink);border-radius:16px;padding:1rem 1.2rem;margin-bottom:.8rem}
+.plan-day small{color:#b8860b;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.plan-day h4{margin:.25rem 0}
+.plan-day p{margin:0;color:#444;font-size:.95rem}
+.plan-total{font-size:1.15rem;margin:1rem 0}
+.plan-total b{color:#e9c46a;font-size:1.5rem}
+@media(max-width:900px){.planner-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -237,10 +262,11 @@ footer.site a:hover{color:var(--gold-2)}
       <li><a href="#destinations">Destinations</a></li>
       <li><a href="#experiences">Experiences</a></li>
       <li><a href="#itinerary">Itinerary</a></li>
+      <li><a href="#planner">Trip Planner</a></li>
       <li><a href="#packages">Packages</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn btn-gold nav-cta" href="https://wa.me/917889767498?text=Hello%20Wadi!%20I%20would%20like%20to%20plan%20a%20Kashmir%20trip." target="_blank" rel="noopener">Plan my trip</a>
+    <a class="btn btn-gold nav-cta" href="#planner">Plan my trip</a>
     <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -425,6 +451,59 @@ footer.site a:hover{color:var(--gold-2)}
   </div>
 </section>
 
+
+<section class="planner" id="planner">
+  <div class="wrap">
+    <p class="eyebrow reveal">Build your own journey</p>
+    <h2 class="reveal">Plan it your way, <em>right here</em></h2>
+    <p class="lead reveal">Choose your days, places and pace — your day-by-day Kashmir plan appears instantly. No WhatsApp needed until you are ready to book.</p>
+    <div class="planner-grid">
+      <div class="planner-card">
+        <h3>✦ Customise your trip</h3>
+        <div class="p-row">
+          <div class="p-field"><label>Days</label>
+            <div class="stepper"><button type="button" data-step="days:-1">−</button><b id="pDays">6</b><button type="button" data-step="days:1">+</button></div>
+          </div>
+          <div class="p-field"><label>Nights</label>
+            <div class="stepper"><button type="button" data-step="nights:-1">−</button><b id="pNights">5</b><button type="button" data-step="nights:1">+</button></div>
+          </div>
+        </div>
+        <div class="p-field"><label>Places you want (tap to add/remove)</label>
+          <div class="chips" id="pPlaces">
+            <button type="button" class="chip on" data-place="Srinagar">Dal Lake &amp; Srinagar</button>
+            <button type="button" class="chip on" data-place="Gulmarg">Gulmarg</button>
+            <button type="button" class="chip on" data-place="Pahalgam">Pahalgam</button>
+            <button type="button" class="chip" data-place="Sonmarg">Sonmarg</button>
+            <button type="button" class="chip" data-place="Doodhpathri">Doodhpathri</button>
+            <button type="button" class="chip" data-place="Betaab Valley">Betaab Valley</button>
+          </div>
+        </div>
+        <div class="p-row">
+          <div class="p-field"><label>Travellers</label>
+            <div class="stepper"><button type="button" data-step="travellers:-1">−</button><b id="pTravellers">2</b><button type="button" data-step="travellers:1">+</button></div>
+          </div>
+          <div class="p-field"><label>Stay style</label>
+            <select id="pStay"><option value="3500">Comfort · ₹3,500/night</option><option value="6500" selected>Premium · ₹6,500/night</option><option value="12000">Luxury · ₹12,000/night</option><option value="4500">Houseboat special · ₹4,500/night</option></select>
+          </div>
+        </div>
+        <div class="p-field"><label>Start date</label><input type="date" id="pDate"></div>
+        <div class="p-field"><label>Pace</label>
+          <div class="chips" id="pPace">
+            <button type="button" class="chip" data-pace="Relaxed">😌 Relaxed</button>
+            <button type="button" class="chip on" data-pace="Balanced">⚖️ Balanced</button>
+            <button type="button" class="chip" data-pace="Packed">🔥 Packed</button>
+          </div>
+        </div>
+        <button class="btn btn-pine" id="pBuild" type="button" style="width:100%;justify-content:center">Build my plan →</button>
+      </div>
+      <div class="plan-out" id="planOut">
+        <h3 style="margin-bottom:.6rem">Your plan will appear here</h3>
+        <p style="color:#cfe0d4">Pick your days and places, then hit <b>Build my plan</b>. Example: 6 days / 5 nights with Gulmarg, Pahalgam and Srinagar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="packages">
   <div class="wrap">
     <p class="eyebrow reveal">Packages</p>
@@ -500,7 +579,8 @@ footer.site a:hover{color:var(--gold-2)}
       <div><h4>Company</h4><ul>
         <li><a href="#experiences">Experiences</a></li>
         <li><a href="#itinerary">Itineraries</a></li>
-        <li><a href="#packages">Packages</a></li>
+        <li><a href="#planner">Trip Planner</a></li>
+      <li><a href="#packages">Packages</a></li>
         <li><a href="#stories">Traveller stories</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul></div>
@@ -627,6 +707,66 @@ footer.site a:hover{color:var(--gold-2)}
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+
+<script>
+(function(){
+  var state={days:6,nights:5,travellers:2,pace:"Balanced"};
+  var acts={
+    "Srinagar":["Arrive in Srinagar, check in, evening shikara ride on Dal Lake","Sunrise floating market, Mughal gardens (Nishat & Shalimar), old-city walk","Houseboat morning, Hazratbal, kahwa and pashmina shopping"],
+    "Gulmarg":["Drive to Gulmarg, Gondola Phase 1, snow/meadow time","Skiing or snow activities with local instructor, Apharwat views","Leisure morning in Gulmarg, pony ride, café with mountain views"],
+    "Pahalgam":["Drive via Pampore saffron fields to Pahalgam, Lidder river walk","Betaab Valley and Aru Valley, riverside cafés","Baisaran pony trail, pine forest picnic"],
+    "Sonmarg":["Drive along the Sindh river to Sonmarg, Thajiwas glacier","Golden meadows, trout stream picnic, pony ride"],
+    "Doodhpathri":["Day trip to Doodhpathri emerald meadows and milky stream","Picnic by the stream, gentle meadow walk"],
+    "Betaab Valley":["Betaab Valley deodar forests and crystal streams","Chandanwari drive and valley viewpoints"]
+  };
+  function $(id){return document.getElementById(id)}
+  document.querySelectorAll("[data-step]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var parts=b.dataset.step.split(":"),k=parts[0],d=+parts[1];
+      state[k]=Math.max(1,Math.min(30,state[k]+d));
+      if(k==="days")state.nights=Math.max(1,state.days-1);
+      if(k==="nights")state.days=state.nights+1;
+      $("pDays").textContent=state.days;$("pNights").textContent=state.nights;$("pTravellers").textContent=state.travellers;
+    });
+  });
+  document.querySelectorAll("#pPlaces .chip").forEach(function(c){c.addEventListener("click",function(){c.classList.toggle("on")})});
+  document.querySelectorAll("#pPace .chip").forEach(function(c){c.addEventListener("click",function(){
+    document.querySelectorAll("#pPace .chip").forEach(function(x){x.classList.remove("on")});
+    c.classList.add("on");state.pace=c.dataset.pace;
+  })});
+  $("pBuild").addEventListener("click",function(){
+    var places=[].map.call(document.querySelectorAll("#pPlaces .chip.on"),function(c){return c.dataset.place});
+    if(!places.length){alert("Pick at least one place");return}
+    var stay=+$("pStay").value, dateVal=$("pDate").value;
+    var start=dateVal?new Date(dateVal+"T00:00:00"):null;
+    // distribute days across places
+    var alloc=places.map(function(){return 1}), remaining=state.days-places.length, i=0;
+    while(remaining>0){alloc[i%places.length]++;remaining--;i++}
+    if(remaining<0){alloc=alloc.map(function(){return 1})}
+    var html="<h3 style='margin-bottom:.4rem'>Your "+state.days+"-day / "+state.nights+"-night Kashmir plan</h3>";
+    html+="<p style='color:#cfe0d4;margin-bottom:1rem'>"+places.join(" → ")+" · "+state.travellers+" traveller(s) · "+state.pace+" pace"+(start?" · starts "+start.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"")+"</p>";
+    var day=1, summary=[];
+    places.forEach(function(place,pi){
+      var n=Math.min(alloc[pi],state.days-day+1);
+      for(var j=0;j<n && day<=state.days;j++,day++){
+        var d=start?new Date(start.getTime()+(day-1)*864e5):null;
+        var label="Day "+day+" · "+place+(d?" · "+d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}):"");
+        var act=acts[place][Math.min(j,acts[place].length-1)];
+        if(day===state.days)act+=" — farewell kahwa and airport drop.";
+        html+="<div class='plan-day'><small>"+label+"</small><h4>"+place+"</h4><p>"+act+"</p></div>";
+        summary.push("Day "+day+" "+place+": "+act);
+      }
+    });
+    var stayCost=stay*state.nights, cab=3500*state.days, actCost=1500*state.days*state.travellers;
+    var total=stayCost+cab+actCost;
+    html+="<p class='plan-total'>Estimated total: <b>₹"+total.toLocaleString("en-IN")+"</b><br><small style='color:#cfe0d4'>Stay ₹"+stayCost.toLocaleString("en-IN")+" + cab ₹"+cab.toLocaleString("en-IN")+" + activities ₹"+actCost.toLocaleString("en-IN")+" · estimate only, final quote on booking</small></p>";
+    var msg="Hello Wadi! I built my plan on your website: "+state.days+" days/"+state.nights+" nights, "+places.join(", ")+", "+state.travellers+" travellers, "+state.pace+" pace. Estimated ₹"+total.toLocaleString("en-IN")+". Please confirm availability.";
+    html+="<div style='display:flex;gap:.7rem;flex-wrap:wrap'><button class='btn btn-gold' type='button' onclick='window.print()'>🖨 Print / save plan</button><a class='btn btn-wa' target='_blank' rel='noopener' href='https://wa.me/917889767498?text="+encodeURIComponent(msg)+"'>Book this plan on WhatsApp</a></div>";
+    $("planOut").innerHTML=html;
+    $("planOut").scrollIntoView({behavior:"smooth",block:"start"});
+  });
 })();
 </script>
 </body>
