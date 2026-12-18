@@ -251,6 +251,13 @@ footer.site a:hover{color:var(--gold-2)}
 .plan-total{font-size:1.15rem;margin:1rem 0}
 .plan-total b{color:#e9c46a;font-size:1.5rem}
 @media(max-width:900px){.planner-grid{grid-template-columns:1fr}}
+
+.season-grid,.dist-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem}
+.season-card,.dist-card{background:#fff;border:1px solid var(--line,#e5ddc8);border-radius:20px;padding:1.4rem}
+.season-card h3,.dist-card h3{margin-bottom:.4rem}
+.season-card .price{color:#b8860b;font-weight:800}
+@media(max-width:900px){.season-grid,.dist-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.season-grid,.dist-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -533,6 +540,32 @@ footer.site a:hover{color:var(--gold-2)}
       </article>
     </div>
     <p class="lead reveal" style="margin-top:1.5rem;font-size:.95rem">Included: stays, breakfast & dinner, private cab, airport transfers, shikara ride. Extra: flights, Gondola tickets (₹800/₹1,000), pony rides, local union taxis in Pahalgam/Sonmarg, lunch. Prices per person on twin sharing; peak season (tulip weeks, Christmas–New Year, long weekends) costs more.</p>
+  </div>
+</section>
+
+
+<section id="seasons">
+  <div class="wrap">
+    <p class="eyebrow reveal">When to come</p>
+    <h2 class="reveal">Kashmir in <em>every season</em></h2>
+    <div class="season-grid">
+      <article class="season-card reveal"><h3>🌷 Spring · Mar–Apr</h3><p>Tulip Garden in full bloom, almond blossoms, pleasant days. Peak tulip weeks cost more — book early.</p><p class="price">5N/6D from ₹18,999/person</p></article>
+      <article class="season-card reveal"><h3>🌿 Summer · May–Aug</h3><p>Green meadows, Sonmarg & Doodhpathri at their best, escape the plains heat. Busiest season.</p><p class="price">5N/6D from ₹19,999/person</p></article>
+      <article class="season-card reveal"><h3>🍂 Autumn · Sep–Nov</h3><p>Golden chinars, clear skies, fewer crowds, best value. Photographers' favourite.</p><p class="price">5N/6D from ₹14,999/person</p></article>
+      <article class="season-card reveal"><h3>❄️ Winter · Dec–Feb</h3><p>Snow in Gulmarg, skiing season, frozen Dal edges. Carry thermals; Gulmarg stays cost more.</p><p class="price">5N/6D from ₹16,999/person</p></article>
+    </div>
+    <p class="eyebrow reveal" style="margin-top:3.5rem">Distances from Srinagar</p>
+    <h2 class="reveal">How far is <em>everything?</em></h2>
+    <div class="dist-grid">
+      <article class="dist-card reveal"><h3>Gulmarg</h3><p>~50 km · 1.5–2 hrs drive via Tangmarg. Gondola Phase 1 ₹800, Phase 2 ₹1,000 per person.</p></article>
+      <article class="dist-card reveal"><h3>Pahalgam</h3><p>~90 km · 2.5–3 hrs via Pampore saffron fields. Betaab/Aru need local union cab ₹2,000–2,800.</p></article>
+      <article class="dist-card reveal"><h3>Sonmarg</h3><p>~80 km · 2.5 hrs along the Sindh river. Thajiwas glacier pony/cab extra.</p></article>
+      <article class="dist-card reveal"><h3>Doodhpathri</h3><p>~42 km · 1.5 hrs. Quiet meadows, perfect half-day escape from Srinagar.</p></article>
+      <article class="dist-card reveal"><h3>Yusmarg</h3><p>~47 km · 2 hrs. Pine forests and Doodhganga stream, very few crowds.</p></article>
+      <article class="dist-card reveal"><h3>Airport → Dal Lake</h3><p>~15 km · 30–45 mins. Airport pickup included in all packages.</p></article>
+      <article class="dist-card reveal"><h3>💑 Honeymoon</h3><p>Houseboat night, Gulmarg stay, candlelight dinner on request. 5N/6D from ₹19,999/person.</p></article>
+      <article class="dist-card reveal"><h3>👨‍👩‍👧 Family</h3><p>Relaxed pace, bigger rooms/cab, kid-friendly stops. 5N/6D from ₹15,999/person (group of 4).</p></article>
+    </div>
   </div>
 </section>
 
