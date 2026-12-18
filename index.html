@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wadi — Kashmir Journeys | Dal Lake, Gulmarg, Pahalgam &amp; Beyond</title>
+<meta name="description" content="Wadi — Kashmir Journeys. Houseboats on Dal Lake, snow in Gulmarg, meadows of Sonmarg and Pahalgam. Curated Kashmir travel experiences, itineraries and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10201c; --pine:#16382f; --pine-2:#1e4a3e; --moss:#3e7a63;
+  --gold:#c9a45c; --gold-2:#e3c98a; --cream:#f7f2e7; --paper:#fdfaf3;
+  --muted:#5c6b64; --line:rgba(16,32,28,.12);
+  --serif:'Fraunces',Georgia,serif; --sans:'Outfit',system-ui,-apple-system,sans-serif;
+  --radius:20px; --shadow:0 24px 60px -24px rgba(16,32,28,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:var(--ink)}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}
+h2{font-size:clamp(2.1rem,4.6vw,3.4rem);margin:.35em 0 .45em}
+h2 em{font-style:italic;color:var(--moss)}
+.lead{color:var(--muted);max-width:62ch;font-size:1.06rem}
+section{padding:clamp(70px,10vw,120px) 0}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.9rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s;font-family:var(--sans)}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.45);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-pine{background:var(--pine);color:var(--cream)}
+.btn-pine:hover{background:var(--pine-2)}
+
+/* ---------- Nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .35s,box-shadow .35s,padding .35s;padding:1.15rem 0}
+nav.scrolled{background:rgba(253,250,243,.92);backdrop-filter:blur(14px);box-shadow:0 10px 40px -18px rgba(16,32,28,.35);padding:.7rem 0}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:var(--serif);font-size:1.65rem;letter-spacing:.02em;color:#fff;transition:color .35s}
+.logo span{color:var(--gold-2);font-style:italic}
+.logo small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.42em;text-transform:uppercase;opacity:.85;margin-top:-4px}
+nav.scrolled .logo{color:var(--pine)}
+.nav-links{display:flex;gap:2.1rem;list-style:none}
+.nav-links a{color:#fff;font-size:.92rem;font-weight:500;letter-spacing:.04em;position:relative;padding:.2rem 0;transition:color .35s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+nav.scrolled .nav-links a{color:var(--ink)}
+.nav-cta{padding:.62rem 1.35rem;font-size:.88rem}
+.burger{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;position:relative;z-index:70}
+.burger span{display:block;height:2px;background:#fff;margin:7px 8px;transition:.3s}
+nav.scrolled .burger span{background:var(--ink)}
+.burger.open span{background:#fff}
+.burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;color:#fff;padding:150px 0 90px;background:linear-gradient(160deg,#0d2a24,#16382f 55%,#274b3a);overflow:hidden}
+.hero-bg{position:absolute;inset:-12% 0;background:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,22,.55),rgba(10,26,22,.25) 40%,rgba(10,26,22,.78))}
+.hero .wrap{position:relative;z-index:2}
+.hero .eyebrow{color:var(--gold-2)}
+.hero h1{font-size:clamp(3rem,8.5vw,6.4rem);font-weight:300;max-width:11ch;margin:.25em 0 .3em}
+.hero h1 em{font-style:italic;color:var(--gold-2)}
+.hero p.sub{max-width:52ch;font-size:clamp(1.02rem,1.6vw,1.22rem);color:rgba(255,255,255,.88);font-weight:300}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+.hero-stats{display:flex;gap:clamp(1.6rem,5vw,4rem);margin-top:3.4rem;flex-wrap:wrap}
+.hero-stats div b{font-family:var(--serif);font-size:1.9rem;font-weight:400;display:block;color:var(--gold-2)}
+.hero-stats div span{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+
+/* search bar */
+.searchbar{position:relative;z-index:3;margin-top:3rem;background:rgba(253,250,243,.97);color:var(--ink);border-radius:22px;padding:1.1rem;box-shadow:var(--shadow);display:grid;grid-template-columns:1.5fr 1.2fr 1fr auto;gap:.8rem;align-items:end}
+.field label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--moss);margin:0 0 .35rem .35rem}
+.field select,.field input{width:100%;padding:.85rem 1rem;border:1px solid var(--line);border-radius:14px;background:#fff;font-family:var(--sans);font-size:.98rem;color:var(--ink);outline:none;transition:border-color .25s,box-shadow .25s}
+.field select:focus,.field input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.18)}
+
+/* ---------- Destinations ---------- */
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+.card{position:relative;border-radius:var(--radius);overflow:hidden;min-height:380px;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(160deg,var(--pine-2),var(--pine));box-shadow:0 18px 44px -22px rgba(16,32,28,.5);isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);z-index:-2}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,22,18,.86));z-index:-1}
+.card:hover img{transform:scale(1.09)}
+.card-body{padding:1.6rem;width:100%}
+.card .tag{display:inline-block;background:rgba(201,164,92,.92);color:var(--ink);font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.32rem .75rem;border-radius:999px;margin-bottom:.8rem}
+.card h3{font-size:1.85rem;margin-bottom:.3rem}
+.card p{font-size:.94rem;color:rgba(255,255,255,.86);font-weight:300}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:1.05rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.25);font-size:.9rem}
+.card-meta b{color:var(--gold-2);font-family:var(--serif);font-size:1.12rem;font-weight:600}
+.card-meta a{font-weight:600;border-bottom:1px solid var(--gold);padding-bottom:1px}
+.card.tall{grid-row:span 1}
+@media(min-width:901px){.dest-grid .card:first-child{grid-column:span 2;min-height:420px}}
+
+/* ---------- Experiences ---------- */
+.exp{background:var(--pine);color:var(--cream);position:relative;overflow:hidden}
+.exp::before{content:"وادی";position:absolute;right:-1rem;top:1rem;font-family:var(--serif);font-size:clamp(8rem,22vw,19rem);color:rgba(255,255,255,.045);line-height:1;pointer-events:none}
+.exp h2 em{color:var(--gold-2)}
+.exp .lead{color:rgba(247,242,231,.75)}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:3rem;position:relative}
+.exp-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:var(--radius);overflow:hidden;transition:transform .35s,border-color .35s}
+.exp-card:hover{transform:translateY(-8px);border-color:rgba(201,164,92,.65)}
+.exp-card .ph{height:190px;overflow:hidden;background:linear-gradient(140deg,var(--moss),var(--pine-2))}
+.exp-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.exp-card:hover .ph img{transform:scale(1.1)}
+.exp-card .tx{padding:1.45rem}
+.exp-card h3{font-size:1.35rem;margin-bottom:.4rem}
+.exp-card p{font-size:.92rem;color:rgba(247,242,231,.75);font-weight:300}
+.exp-card .from{margin-top:1rem;color:var(--gold-2);font-size:.9rem}
+.exp-card .from b{font-family:var(--serif);font-size:1.15rem}
+
+/* ---------- Itinerary ---------- */
+.itin{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.itin-photo{position:sticky;top:110px;border-radius:26px;overflow:hidden;min-height:560px;background:linear-gradient(160deg,var(--moss),var(--pine));box-shadow:var(--shadow)}
+.itin-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.itin-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1.8rem 1.6rem;color:#fff;background:linear-gradient(180deg,transparent,rgba(8,22,18,.85));font-family:var(--serif);font-style:italic;font-size:1.25rem}
+.timeline{margin-top:1.2rem;position:relative;padding-left:2rem}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),var(--line))}
+.day{position:relative;padding:0 0 2.1rem}
+.day::before{content:"";position:absolute;left:-2rem;top:7px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--gold)}
+.day small{letter-spacing:.26em;text-transform:uppercase;font-size:.68rem;font-weight:700;color:var(--moss)}
+.day h3{font-size:1.45rem;margin:.2rem 0 .35rem}
+.day p{color:var(--muted);font-size:.97rem;max-width:52ch}
+
+/* ---------- Testimonials ---------- */
+.testi{background:var(--cream)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+.quote{background:#fff;border-radius:var(--radius);padding:2rem;box-shadow:0 16px 40px -26px rgba(16,32,28,.4);display:flex;flex-direction:column;gap:1rem}
+.stars{color:var(--gold);letter-spacing:.25em}
+.quote p{font-family:var(--serif);font-size:1.13rem;line-height:1.55;font-style:italic}
+.quote footer{display:flex;align-items:center;gap:.85rem;margin-top:auto}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(140deg,var(--gold),var(--moss));color:#fff;display:grid;place-items:center;font-weight:700}
+.quote footer b{display:block;font-size:.95rem}
+.quote footer span{font-size:.82rem;color:var(--muted)}
+
+/* ---------- Packages ---------- */
+.pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem;align-items:stretch}
+.pack{border:1px solid var(--line);border-radius:26px;padding:2.2rem;background:#fff;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.pack:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.pack.featured{background:var(--pine);color:var(--cream);border-color:var(--pine);position:relative}
+.pack .pop{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.4rem 1rem;border-radius:999px;white-space:nowrap}
+.pack h3{font-size:1.55rem}
+.pack .days{color:var(--muted);font-size:.9rem;margin:.2rem 0 1.3rem}
+.pack.featured .days{color:rgba(247,242,231,.7)}
+.price{font-family:var(--serif);font-size:2.5rem;line-height:1}
+.price small{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.pack.featured .price small{color:rgba(247,242,231,.7)}
+.pack ul{list-style:none;margin:1.5rem 0 2rem;display:grid;gap:.65rem;font-size:.95rem}
+.pack li{padding-left:1.7rem;position:relative}
+.pack li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+.pack .btn{margin-top:auto;justify-content:center}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:820px;margin:2.6rem auto 0}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left;padding:1.35rem .2rem;font-family:var(--serif);font-size:1.22rem;color:var(--ink)}
+.faq-q .ic{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--moss);display:grid;place-items:center;font-family:var(--sans);transition:transform .35s,background .35s}
+.faq-item.open .faq-q .ic{transform:rotate(45deg);background:var(--gold);color:var(--ink)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 .2rem 1.4rem;color:var(--muted);max-width:68ch}
+
+/* ---------- CTA / newsletter ---------- */
+.cta{position:relative;color:#fff;text-align:center;background:linear-gradient(150deg,#0d2a24,var(--pine-2));overflow:hidden}
+.cta-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=80') center/cover;opacity:.45}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{max-width:16ch;margin-inline:auto}
+.cta p{color:rgba(255,255,255,.85);max-width:54ch;margin:0 auto 2.2rem;font-weight:300}
+.news{display:flex;gap:.7rem;max-width:560px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.news input{flex:1 1 280px;padding:1rem 1.3rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-family:var(--sans);font-size:1rem;outline:none;backdrop-filter:blur(6px)}
+.news input::placeholder{color:rgba(255,255,255,.65)}
+.news input:focus{border-color:var(--gold-2)}
+.cta .or{margin:1.6rem 0 1rem;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.btn-wa{background:#25d366;color:#08301a}
+.btn-wa:hover{background:#3be07c}
+
+/* ---------- Footer ---------- */
+footer.site{background:#0b1d18;color:rgba(247,242,231,.78);padding:70px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:2.5rem}
+footer.site .logo{color:#fff}
+footer.site h4{font-family:var(--sans);color:#fff;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;margin-bottom:1.1rem}
+footer.site ul{list-style:none;display:grid;gap:.6rem;font-size:.94rem}
+footer.site a:hover{color:var(--gold-2)}
+.foot-base{margin-top:3.2rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:rgba(247,242,231,.55)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);z-index:90;background:var(--pine);color:var(--cream);padding:1rem 1.5rem;border-radius:16px;box-shadow:var(--shadow);max-width:min(92vw,560px);font-size:.95rem;transition:transform .5s cubic-bezier(.2,.9,.3,1.2);border:1px solid rgba(201,164,92,.5)}
+.toast.show{transform:translate(-50%,0)}
+.toast b{color:var(--gold-2)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1020px){
+  .exp-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .dest-grid,.testi-grid,.pack-grid{grid-template-columns:1fr 1fr}
+  .itin{grid-template-columns:1fr}
+  .itin-photo{position:relative;top:0;min-height:380px}
+  .searchbar{grid-template-columns:1fr 1fr}
+  .searchbar .btn{grid-column:span 2;justify-content:center}
+  .burger{display:block}
+  .nav-links{position:fixed;inset:0;background:rgba(11,29,24,.97);flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .35s}
+  .nav-links.open{opacity:1;pointer-events:auto}
+  .nav-links a{color:#fff!important;font-family:var(--serif);font-size:1.7rem}
+  .nav-cta{display:none}
+}
+@media(max-width:600px){
+  .dest-grid,.testi-grid,.pack-grid,.exp-grid,.foot-grid{grid-template-columns:1fr}
+  .searchbar{grid-template-columns:1fr}
+  .searchbar .btn{grid-column:auto}
+  .card{min-height:330px}
+  .hero{padding-top:120px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .hero-bg{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">Wadi<span>.</span><small>Kashmir Journeys</small></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#experiences">Experiences</a></li>
+      <li><a href="#itinerary">Itinerary</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-gold nav-cta" href="https://wa.me/917889767498?text=Hello%20Wadi!%20I%20would%20like%20to%20plan%20a%20Kashmir%20trip." target="_blank" rel="noopener">Plan my trip</a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="wrap">
+    <p class="eyebrow">Srinagar · Gulmarg · Pahalgam · Sonmarg</p>
+    <h1>The valley is <em>calling</em> you home.</h1>
+    <p class="sub">Wake to mist over Dal Lake, ride a shikara past floating gardens, and stand in Gulmarg snow by afternoon. Wadi crafts slow, soulful Kashmir journeys — houseboats, meadows, mountains and kahwa, arranged end to end.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#packages">Explore packages</a>
+      <a class="btn btn-ghost" href="#destinations">Discover destinations ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>6</b><span>Iconic destinations</span></div>
+      <div><b>4.9★</b><span>Traveller rating</span></div>
+      <div><b>12k+</b><span>Guests hosted</span></div>
+      <div><b>24×7</b><span>On-trip support</span></div>
+    </div>
+
+    <form class="searchbar" id="searchForm" aria-label="Trip search">
+      <div class="field">
+        <label for="dest">Destination</label>
+        <select id="dest" required>
+          <option value="">Where to?</option>
+          <option>Dal Lake &amp; Srinagar</option>
+          <option>Gulmarg</option>
+          <option>Pahalgam</option>
+          <option>Sonmarg</option>
+          <option>Doodhpathri</option>
+          <option>Betaab Valley</option>
+          <option>Complete Kashmir Circuit</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="date">Travel date</label>
+        <input type="date" id="date" required>
+      </div>
+      <div class="field">
+        <label for="travellers">Travellers</label>
+        <select id="travellers">
+          <option>1 traveller</option>
+          <option selected>2 travellers</option>
+          <option>3 travellers</option>
+          <option>4 travellers</option>
+          <option>5+ travellers</option>
+        </select>
+      </div>
+      <button class="btn btn-pine" type="submit">Search journeys →</button>
+    </form>
+  </div>
+</header>
+
+<section id="destinations">
+  <div class="wrap">
+    <p class="eyebrow reveal">Destinations</p>
+    <h2 class="reveal">Six places, <em>one paradise</em></h2>
+    <p class="lead reveal">From houseboat mornings in Srinagar to the golden meadows of Sonmarg — every Wadi journey is stitched together by local hosts who grew up in these valleys.</p>
+
+    <div class="dest-grid">
+      <article class="card reveal">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1400&q=80" alt="Shikara boats on a calm lake at dawn" loading="lazy" onerror="this.remove()">
+        <div class="card-body">
+          <span class="tag">Most loved</span>
+          <h3>Dal Lake &amp; Srinagar</h3>
+          <p>Shikara rides at sunrise, floating vegetable markets, Mughal gardens and old-city lanes scented with saffron and kahwa.</p>
+          <div class="card-meta"><span>From <b>₹8,999</b> / person</span><a href="#packages">View trips →</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal d1">
+        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=1100&q=80" alt="Skier carving through fresh snow" loading="lazy" onerror="this.remove()">
+        <div class="card-body">
+          <span class="tag">Snow &amp; ski</span>
+          <h3>Gulmarg</h3>
+          <p>The meadow of flowers in summer, a powder paradise in winter — ride the Gondola to Apharwat's white silence.</p>
+          <div class="card-meta"><span>From <b>₹11,499</b> / person</span><a href="#packages">View trips →</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1100&q=80" alt="Mountain lake glowing at sunset" loading="lazy" onerror="this.remove()">
+        <div class="card-body">
+          <span class="tag">Riverside</span>
+          <h3>Pahalgam</h3>
+          <p>Pine forests, the Lidder river rushing past your window, and pony trails to Baisaran's green bowl.</p>
+          <div class="card-meta"><span>From <b>₹9,799</b> / person</span><a href="#packages">View trips →</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal d1">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1100&q=80" alt="Golden alpine peaks above a valley" loading="lazy" onerror="this.remove()">
+        <div class="card-body">
+          <span class="tag">Golden meadows</span>
+          <h3>Sonmarg</h3>
+          <p>The meadow of gold — glaciers, trout streams and the road to Thajiwas, where summer still keeps its snow.</p>
+          <div class="card-meta"><span>From <b>₹10,299</b> / person</span><a href="#packages">View trips →</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal d2">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1100&q=80" alt="Misty green hills at sunrise" loading="lazy" onerror="this.remove()">
+        <div class="card-body">
+          <span class="tag">Hidden gem</span>
+          <h3>Doodhpathri</h3>
+          <p>The valley of milk — rolling emerald meadows and a milky stream, still blissfully untouched by crowds.</p>
+          <div class="card-meta"><span>From <b>₹7,499</b> / person</span><a href="#packages">View trips →</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1100&q=80" alt="Sunlight through a pine forest" loading="lazy" onerror="this.remove()">
+        <div class="card-body">
+          <span class="tag">Film valley</span>
+          <h3>Betaab Valley</h3>
+          <p>Named after a beloved Bollywood romance — deodar forests, crystal streams and peaks on every side.</p>
+          <div class="card-meta"><span>From <b>₹8,299</b> / person</span><a href="#packages">View trips →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="experiences">
+  <div class="wrap">
+    <p class="eyebrow reveal">Experiences</p>
+    <h2 class="reveal">Moments you'll <em>carry forever</em></h2>
+    <p class="lead reveal">Add any of these to your journey — each is led by Kashmiri hosts, boatmen, guides and instructors we know by name.</p>
+    <div class="exp-grid">
+      <article class="exp-card reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=900&q=80" alt="Traveller looking over a mountain valley" loading="lazy" onerror="this.remove()"></div>
+        <div class="tx"><h3>Houseboat Stay</h3><p>A night aboard a carved cedar houseboat on Dal or Nigeen Lake — dinner on deck, dawn over the water.</p><p class="from">From <b>₹3,499</b> / night</p></div>
+      </article>
+      <article class="exp-card reveal d1">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80" alt="Wooden boats gliding on still water" loading="lazy" onerror="this.remove()"></div>
+        <div class="tx"><h3>Shikara at Sunrise</h3><p>Glide to the floating market as the lake wakes — lotus gardens, kingfishers and hot kahwa on board.</p><p class="from">From <b>₹1,199</b> / boat</p></div>
+      </article>
+      <article class="exp-card reveal d2">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?auto=format&fit=crop&w=900&q=80" alt="Snow-covered pine forest" loading="lazy" onerror="this.remove()"></div>
+        <div class="tx"><h3>Skiing in Gulmarg</h3><p>Beginner slopes to backcountry powder with certified local instructors, gear and Gondola passes arranged.</p><p class="from">From <b>₹4,999</b> / day</p></div>
+      </article>
+      <article class="exp-card reveal d3">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80" alt="Misty mountain ridges in layers" loading="lazy" onerror="this.remove()"></div>
+        <div class="tx"><h3>Alpine Trekking</h3><p>Guided trails to glacial lakes and high meadows — from gentle day hikes to the Great Lakes trek.</p><p class="from">From <b>₹2,799</b> / person</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="itinerary">
+  <div class="wrap itin">
+    <figure class="itin-photo reveal">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80" alt="A towering Himalayan peak above clouds" loading="lazy" onerror="this.remove()">
+      <figcaption>"Gar firdaus bar roo-e zameen ast, hameen ast-o hameen ast-o hameen ast."</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow reveal">Sample itinerary</p>
+      <h2 class="reveal">Five days in <em>the valley</em></h2>
+      <p class="lead reveal">Our most-loved route — unhurried, with room to breathe. Every itinerary is customised to your pace, season and budget.</p>
+      <div class="timeline">
+        <div class="day reveal"><small>Day 01 · Srinagar</small><h3>Arrive &amp; drift</h3><p>Airport pickup, check in to your houseboat, and an evening shikara ride as the Zabarwan hills turn gold.</p></div>
+        <div class="day reveal"><small>Day 02 · Gulmarg</small><h3>Into the snow</h3><p>Day trip to Gulmarg — Gondola Phase 1, snow play or skiing, and hot maggi with a view of Apharwat.</p></div>
+        <div class="day reveal"><small>Day 03 · Pahalgam</small><h3>By the Lidder</h3><p>Drive through saffron fields of Pampore to Pahalgam. Betaab and Aru valleys, riverside cafés, pine-scented air.</p></div>
+        <div class="day reveal"><small>Day 04 · Sonmarg</small><h3>Meadow of gold</h3><p>Along the Sindh river to Sonmarg — pony or cab to Thajiwas glacier, picnic by the stream.</p></div>
+        <div class="day reveal"><small>Day 05 · Srinagar</small><h3>Gardens &amp; goodbye</h3><p>Mughal gardens, old-city shopping for pashmina and dry fruits, and a farewell kahwa before your flight.</p></div>
+      </div>
+      <a class="btn btn-pine reveal" href="https://wa.me/917889767498?text=Hello%20Wadi!%20Please%20share%20the%205-day%20Kashmir%20itinerary." target="_blank" rel="noopener">Get this itinerary on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="testi" id="stories">
+  <div class="wrap">
+    <p class="eyebrow reveal">Traveller stories</p>
+    <h2 class="reveal">Guests who became <em>family</em></h2>
+    <div class="testi-grid">
+      <article class="quote reveal"><div class="stars">★★★★★</div><p>"Waking up on the houseboat to the floating market outside our window — I've never seen anything like it. Wadi thought of everything."</p><footer><div class="avatar">AS</div><div><b>Ananya Sharma</b><span>Delhi · Honeymoon trip</span></div></footer></article>
+      <article class="quote reveal d1"><div class="stars">★★★★★</div><p>"Our Gulmarg ski instructor was patient, funny and brilliant. By day two my kids were flying down the slope. Best winter of our lives."</p><footer><div class="avatar">RM</div><div><b>Rohan Mehta</b><span>Mumbai · Family of four</span></div></footer></article>
+      <article class="quote reveal d2"><div class="stars">★★★★★</div><p>"They took us to Doodhpathri where there was nobody but us and the meadows. This is how Kashmir should be experienced."</p><footer><div class="avatar">SK</div><div><b>Sana Khan</b><span>Hyderabad · Friends' trip</span></div></footer></article>
+    </div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap">
+    <p class="eyebrow reveal">Packages</p>
+    <h2 class="reveal">Honest prices, <em>no surprises</em></h2>
+    <p class="lead reveal">Starting prices per person on twin sharing, including stays, daily breakfast &amp; dinner, private cab and airport transfers. Final quote depends on season and customisation.</p>
+    <div class="pack-grid">
+      <article class="pack reveal">
+        <h3>Valley Escape</h3><p class="days">3 Nights / 4 Days · Srinagar + Gulmarg</p>
+        <p class="price">₹14,999 <small>/ person onwards</small></p>
+        <ul><li>1 night premium houseboat</li><li>2 nights Srinagar hotel</li><li>Gulmarg day trip with cab</li><li>Sunrise shikara ride</li><li>Daily breakfast &amp; dinner</li></ul>
+        <a class="btn btn-pine" href="https://wa.me/917889767498?text=Hello%20Wadi!%20I%27m%20interested%20in%20the%20Valley%20Escape%20package." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      </article>
+      <article class="pack featured reveal d1">
+        <span class="pop">Most popular</span>
+        <h3>Paradise Circuit</h3><p class="days">5 Nights / 6 Days · Srinagar · Gulmarg · Pahalgam · Sonmarg</p>
+        <p class="price">₹24,999 <small>/ person onwards</small></p>
+        <ul><li>1 night houseboat + 4 nights hotels</li><li>All four iconic destinations</li><li>Gondola Phase 1 tickets*</li><li>Betaab &amp; Aru valley cabs</li><li>Daily breakfast &amp; dinner</li><li>Dedicated trip manager</li></ul>
+        <a class="btn btn-gold" href="https://wa.me/917889767498?text=Hello%20Wadi!%20I%27m%20interested%20in%20the%20Paradise%20Circuit%20package." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      </article>
+      <article class="pack reveal d2">
+        <h3>Grand Kashmir</h3><p class="days">7 Nights / 8 Days · Complete valley, slow travel</p>
+        <p class="price">₹36,999 <small>/ person onwards</small></p>
+        <ul><li>Houseboat + boutique stays</li><li>Adds Doodhpathri &amp; Yusmarg</li><li>Guided old-city heritage walk</li><li>Private cab throughout</li><li>Daily breakfast &amp; dinner</li><li>Flexible, unhurried pace</li></ul>
+        <a class="btn btn-pine" href="https://wa.me/917889767498?text=Hello%20Wadi!%20I%27m%20interested%20in%20the%20Grand%20Kashmir%20package." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="text-align:center">Good to know</p>
+    <h2 class="reveal" style="text-align:center">Questions, <em>answered</em></h2>
+    <div class="faq-list">
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">What is the best time to visit Kashmir?<span class="ic">+</span></button><div class="faq-a"><p>Every season has its magic: tulips and blossoms in spring (Mar–Apr), green meadows in summer (May–Aug), golden chinars in autumn (Sep–Nov), and snow from December to February. Tell us your dates and we'll plan around the season.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Is Kashmir safe for tourists?<span class="ic">+</span></button><div class="faq-a"><p>Millions of travellers visit every year and the main tourist circuit — Srinagar, Gulmarg, Pahalgam, Sonmarg — is well accustomed to guests. Our local team stays in touch throughout your trip and adjusts plans if conditions change.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">What should I pack?<span class="ic">+</span></button><div class="faq-a"><p>Layers, always. Even in summer, evenings in Gulmarg and Pahalgam are chilly. In winter, carry thermals, a heavy jacket, gloves and snow boots (or rent them locally — we'll arrange it).</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Can you customise a package for us?<span class="ic">+</span></button><div class="faq-a"><p>Absolutely — most of our trips are custom. Honeymoon, family, friends, solo, photography or trekking focused: message us on WhatsApp and we'll design the route, stays and pace around you.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" aria-expanded="false">How do payments and cancellations work?<span class="ic">+</span></button><div class="faq-a"><p>A small advance confirms your booking; the balance is payable on arrival. Cancellation terms depend on how close to travel you cancel — they're shared clearly in writing before you pay anything.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="cta-bg"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal" style="color:var(--gold-2)">Begin your journey</p>
+    <h2 class="reveal">Your Kashmir story starts with a <em style="color:var(--gold-2)">hello</em></h2>
+    <p class="reveal">Join the Wadi letter for seasonal guides, tulip and snowfall alerts, and members-only package prices. One thoughtful email a month, no spam.</p>
+    <form class="news reveal" id="newsForm">
+      <input type="email" id="newsEmail" placeholder="Your email address" required aria-label="Email address">
+      <button class="btn btn-gold" type="submit">Join the letter</button>
+    </form>
+    <p class="or reveal">— or talk to us directly —</p>
+    <a class="btn btn-wa reveal" href="https://wa.me/917889767498?text=Hello%20Wadi!%20I%20would%20like%20to%20plan%20a%20Kashmir%20trip." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top">Wadi<span>.</span><small>Kashmir Journeys</small></a>
+        <p style="margin-top:1.1rem;max-width:34ch;font-weight:300">Slow, soulful journeys through the valley — crafted in Srinagar by people who call Kashmir home.</p>
+      </div>
+      <div><h4>Destinations</h4><ul>
+        <li><a href="#destinations">Dal Lake &amp; Srinagar</a></li>
+        <li><a href="#destinations">Gulmarg</a></li>
+        <li><a href="#destinations">Pahalgam</a></li>
+        <li><a href="#destinations">Sonmarg</a></li>
+        <li><a href="#destinations">Doodhpathri</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="#experiences">Experiences</a></li>
+        <li><a href="#itinerary">Itineraries</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#stories">Traveller stories</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul></div>
+      <div><h4>Reach us</h4><ul>
+        <li>Boulevard Road, Dal Lake<br>Srinagar, J&amp;K 190001</li>
+        <li><a href="https://wa.me/917889767498" target="_blank" rel="noopener">WhatsApp: +91 78897 67498</a></li>
+        <li><a href="mailto:hello@wadijourneys.example">hello@wadijourneys.example</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="year"></span> Wadi — Kashmir Journeys. Demo concept website.</span>
+      <span>Made with ♥ in Kashmir</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Sticky nav */
+  var nav = document.getElementById("nav");
+  function onScrollNav(){ nav.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onScrollNav, {passive:true}); onScrollNav();
+
+  /* Mobile menu */
+  var burger = document.getElementById("burger"), links = document.getElementById("navLinks");
+  burger.addEventListener("click", function(){
+    var open = links.classList.toggle("open");
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  });
+  links.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      links.classList.remove("open"); burger.classList.remove("open");
+      burger.setAttribute("aria-expanded","false"); document.body.style.overflow = "";
+    });
+  });
+
+  /* Hero parallax */
+  var heroBg = document.getElementById("heroBg");
+  if(!reduced){
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if(ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        if(y < window.innerHeight) heroBg.style.transform = "translateY(" + (y * 0.32) + "px)";
+        ticking = false;
+      });
+    }, {passive:true});
+  }
+
+  /* Scroll reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Toast */
+  var toast = document.getElementById("toast"), toastTimer;
+  function showToast(html){
+    toast.innerHTML = html;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 6000);
+  }
+
+  /* Search bar */
+  var form = document.getElementById("searchForm");
+  var dateInput = document.getElementById("date");
+  dateInput.min = new Date().toISOString().split("T")[0];
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var dest = document.getElementById("dest").value;
+    var date = dateInput.value;
+    var travellers = document.getElementById("travellers").value;
+    if(!dest || !date){ showToast("Please pick a <b>destination</b> and a <b>travel date</b> first."); return; }
+    var nice = new Date(date + "T00:00:00").toLocaleDateString("en-IN",
+      {weekday:"short", day:"numeric", month:"short", year:"numeric"});
+    showToast("✦ Searching journeys to <b>" + dest + "</b> · " + nice + " · " + travellers +
+      ". <a href='https://wa.me/917889767498?text=" +
+      encodeURIComponent("Hello Wadi! I'm interested in " + dest + " on " + nice + " for " + travellers + ".") +
+      "' target='_blank' rel='noopener' style='text-decoration:underline;color:var(--gold-2)'>Continue on WhatsApp →</a>");
+    document.getElementById("packages").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+  });
+
+  /* FAQ accordion */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var btn = item.querySelector(".faq-q"), panel = item.querySelector(".faq-a");
+    btn.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(o){
+        o.classList.remove("open");
+        o.querySelector(".faq-a").style.maxHeight = "0px";
+        o.querySelector(".faq-q").setAttribute("aria-expanded","false");
+      });
+      if(!isOpen){
+        item.classList.add("open");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+        btn.setAttribute("aria-expanded","true");
+      }
+    });
+  });
+
+  /* Newsletter */
+  document.getElementById("newsForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var email = document.getElementById("newsEmail").value.trim();
+    if(!email) return;
+    showToast("Shukriya! <b>" + email.replace(/</g,"&lt;") + "</b> is on the list — your first Wadi letter arrives with the season. ✦");
+    ev.target.reset();
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
