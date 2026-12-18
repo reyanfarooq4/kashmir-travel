@@ -503,6 +503,10 @@ footer.site a:hover{color:var(--gold-2)}
             <button type="button" class="chip" data-pace="Packed">🔥 Packed</button>
           </div>
         </div>
+        <div class="p-row">
+          <div class="p-field"><label>Your name</label><input type="text" id="pName" placeholder="e.g. Ayaan Khan" style="width:100%;padding:.7rem;border:2px solid #d8d2c2;border-radius:12px;font:inherit"></div>
+          <div class="p-field"><label>Phone / WhatsApp</label><input type="tel" id="pPhone" placeholder="e.g. 98765 43210" style="width:100%;padding:.7rem;border:2px solid #d8d2c2;border-radius:12px;font:inherit"></div>
+        </div>
         <button class="btn btn-pine" id="pBuild" type="button" style="width:100%;justify-content:center">Build my plan →</button>
       </div>
       <div class="plan-out" id="planOut">
@@ -798,7 +802,8 @@ footer.site a:hover{color:var(--gold-2)}
     var stayCost=stay*state.nights, cab=2800*state.days, actCost=1000*state.days*state.travellers;
     var total=stayCost+cab+actCost;
     html+="<p class='plan-total'>Estimated total: <b>₹"+total.toLocaleString("en-IN")+"</b><br><small style='color:#cfe0d4'>Stay ₹"+stayCost.toLocaleString("en-IN")+" + cab ₹"+cab.toLocaleString("en-IN")+" + activities ₹"+actCost.toLocaleString("en-IN")+" · estimate only, final quote on booking</small></p>";
-    var msg="Hello Wadi! I built my plan on your website.\n\n"+state.days+" days / "+state.nights+" nights · "+state.travellers+" traveller(s) · "+state.pace+" pace"+(start?" · starts "+start.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"")+"\nPlaces: "+places.join(", ")+"\n\n"+summary.join("\n")+"\n\nEstimated total: ₹"+total.toLocaleString("en-IN")+"\nPlease confirm availability and final price.";
+    var cname=($("pName").value||"").trim(), cphone=($("pPhone").value||"").trim();
+    var msg="Hello Wadi! I built my plan on your website.\n"+(cname?"Name: "+cname+"\n":"")+(cphone?"Phone: "+cphone+"\n":"")+"\n"+state.days+" days / "+state.nights+" nights · "+state.travellers+" traveller(s) · "+state.pace+" pace"+(start?" · starts "+start.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"")+"\nPlaces: "+places.join(", ")+"\n\n"+summary.join("\n")+"\n\nEstimated total: ₹"+total.toLocaleString("en-IN")+"\nPlease confirm availability and final price.";
     html+="<div style='display:flex;gap:.7rem;flex-wrap:wrap'><button class='btn btn-gold' type='button' onclick='window.print()'>🖨 Print / save plan</button><a class='btn btn-wa' target='_blank' rel='noopener' href='https://wa.me/917889767498?text="+encodeURIComponent(msg)+"'>📲 Book my trip on WhatsApp</a></div>";
     $("planOut").innerHTML=html;
     $("planOut").scrollIntoView({behavior:"smooth",block:"start"});
